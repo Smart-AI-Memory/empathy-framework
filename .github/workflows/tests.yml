@@ -22,7 +22,8 @@ jobs:
     - name: Set up Python ${{ matrix.python-version }}
       uses: actions/setup-python@v5
       with:
-        python-version: ${{ matrix.python-version }}
+        # The Linux 3.12 lane reads the exact patch from .python-version.
+        python-version: ${{ (runner.os != 'Linux' || matrix.python-version != '3.12') && matrix.python-version || '' }}
         cache: 'pip'
 
     - name: Install dependencies
