@@ -20,8 +20,8 @@ We are committed to providing a welcoming and inclusive environment. Please be r
 
 ### Prerequisites
 
-- Python 3.10 or higher
-- pip (Python package manager)
+- The CPython 3.12 patch in `.python-version` for local development. The package also supports the versions listed in `pyproject.toml`.
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) to create the environment, or an existing installation of the pinned interpreter with `venv` and `pip`.
 - git
 
 ### Setup Development Environment
@@ -32,7 +32,7 @@ git clone https://github.com/Deep-Study-AI/Empathy.git
 cd Empathy
 
 # Create virtual environment
-python3 -m venv venv
+uv venv --seed venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 
 # Install in development mode
