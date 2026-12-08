@@ -50,6 +50,14 @@ pytest tests/
 pytest -m "not llm"  # Skip LLM tests that require API key
 ```
 
+## PR shepherding
+
+<!-- Report the evidence and decision for this PR, not a batch approval. -->
+- Group PRs by blocker for diagnosis and preparation. Run final CI and merge one PR at a time against the actual target branch; recheck later PRs after each landing.
+- Record the repository, PR number, exact action, head SHA, and base SHA for each decision. If any changes, revalidate the evidence and approval before acting. After merging, verify the PR state and landed commit on the target branch.
+- Verify approved signatures over the full applicable commit range. Check every required result on the exact head or its GitHub-generated integration commit tied to that head and base. Verify the expected reporting app when configured; list passed, pending, failed, and skipped separately. A skip is not a pass, and an absent essential gate is not evidence of readiness.
+- Classify risk from the actual diff, not the title, label, or extension. Only a named, owner-approved, genuinely low-risk docs PR is eligible for native auto-merge, and only if all essential gates are enforced. Command, credential, or permission guidance requires appropriate human review. Behavior changes require independent review and an explicit owner decision; do not use native auto-merge for them.
+
 ## Checklist
 
 <!-- Mark completed items with an 'x' -->
